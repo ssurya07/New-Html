@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin: 0 auto;
+            margin-top: 40px;
+            tab-size: 10px;
+        }   
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }   
+        th {
+            background-color: #f2f2f2;
+        }
+        .Image {
+            width: 250px;
+            height: 170px;
+            object-fit: cover;
+        }
+
+
+
+
+         
+ul {
+  list-style: none;
+}
+
+li::after {
+  content: "";
+  display: block;
+  height: 0px;
+  transition: height 0.3s ease-in-out;
+  pointer-events: none;
+}
+
+li:hover::after {
+  height: 10px;
+}
+
+.example-2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.example-2 .icon-content {
+  margin: 0 10px;
+  position: relative;
+}
+.example-2 .icon-content .tooltip {
+  position: absolute;
+  bottom: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+.example-2 .icon-content:hover .tooltip {
+  opacity: 1;
+  visibility: visible;
+  bottom: -40px;
+}
+.example-2 .icon-content a {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #4d4d4d;
+  background-color: #fff;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover {
+  box-shadow: 3px 2px 45px 0px rgb(0 0 0 / 12%);
+}
+.example-2 .icon-content a svg {
+  position: relative;
+  z-index: 1;
+  width: 30px;
+  height: 30px;
+}
+.example-2 .icon-content a:hover {
+  color: white;
+}
+.example-2 .icon-content a .filled {
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background-color: #000;
+  transition: all 0.3s ease-in-out;
+}
+.example-2 .icon-content a:hover .filled {
+  height: 100%;
+}
+.example-2 .icon-content a[data-social="spotify"] .filled,
+.example-2 .icon-content a[data-social="spotify"] ~ .tooltip {
+  background-color: #1db954;
+}
+.example-2 .icon-content a[data-social="pinterest"] .filled,
+.example-2 .icon-content a[data-social="pinterest"] ~ .tooltip {
+  background-color: #bd081c;
+}
+.example-2 .icon-content a[data-social="youtube"] .filled,
+.example-2 .icon-content a[data-social="youtube"] ~ .tooltip {
+  background-color: #ff0000;
+}
+
+
+.example-2 .icon-content a[data-social="instagram"] .filled,
+.example-2 .icon-content a[data-social="instagram"] ~ .tooltip {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+}
+
+
+
+
+
+
+/* From Uiverse.io by Ricardo03185997 */ 
+.loader {
+  --path: #2f3545;
+  --dot: #fb992b;
+  --duration: 3s;
+  width: 44px;
+  height: 44px;
+  position: relative;
+}
+
+.loader:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  position: absolute;
+  display: block;
+  background: var(--dot);
+  top: 37px;
+  left: 19px;
+  transform: translate(-18px, -18px);
+  animation: dotRect var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86)
+    infinite;
+}
+
+.loader svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.loader svg rect,
+.loader svg polygon,
+.loader svg circle {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 10px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.loader svg polygon {
+  stroke-dasharray: 145 76 145 76;
+  stroke-dashoffset: 0;
+  animation: pathTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86)
+    infinite;
+}
+
+.loader svg rect {
+  stroke-dasharray: 192 64 192 64;
+  stroke-dashoffset: 0;
+  animation: pathRect 3s cubic-bezier(0.785, 0.135, 0.15, 0.86) infinite;
+}
+
+.loader svg circle {
+  stroke-dasharray: 150 50 150 50;
+  stroke-dashoffset: 75;
+  animation: pathCircle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86)
+    infinite;
+}
+
+.loader.triangle {
+  width: 48px;
+}
+
+.loader.triangle:before {
+  left: 21px;
+  transform: translate(-10px, -18px);
+  animation: dotTriangle var(--duration) cubic-bezier(0.785, 0.135, 0.15, 0.86)
+    infinite;
+}
+
+@keyframes pathTriangle {
+  33% {
+    stroke-dashoffset: 74;
+  }
+
+  66% {
+    stroke-dashoffset: 147;
+  }
+
+  100% {
+    stroke-dashoffset: 221;
+  }
+}
+
+@keyframes dotTriangle {
+  33% {
+    transform: translate(0, 0);
+  }
+
+  66% {
+    transform: translate(10px, -18px);
+  }
+
+  100% {
+    transform: translate(-10px, -18px);
+  }
+}
+
+@keyframes pathRect {
+  25% {
+    stroke-dashoffset: 64;
+  }
+
+  50% {
+    stroke-dashoffset: 128;
+  }
+
+  75% {
+    stroke-dashoffset: 192;
+  }
+
+  100% {
+    stroke-dashoffset: 256;
+  }
+}
+
+@keyframes dotRect {
+  25% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(18px, -18px);
+  }
+
+  75% {
+    transform: translate(0, -36px);
+  }
+
+  100% {
+    transform: translate(-18px, -18px);
+  }
+}
+
+@keyframes pathCircle {
+  25% {
+    stroke-dashoffset: 125;
+  }
+
+  50% {
+    stroke-dashoffset: 175;
+  }
+
+  75% {
+    stroke-dashoffset: 225;
+  }
+
+  100% {
+    stroke-dashoffset: 275;
+  }
+}
+
+.loader {
+  display: inline-block;
+  margin: 0 16px;
+}
+
+
+    </style>
+</head>
+
+<body>
+   <center>
+    <div class="loader">
+  <svg viewBox="0 0 80 80">
+    <rect x="8" y="8" width="64" height="64"></rect>
+    <text
+      x="50%"
+      y="60%"
+      text-anchor="middle"
+      fill="black"
+      font-size="24"
+      font-weight="bold"
+    >
+      M
+    </text>
+  </svg>
+</div>
+
+<div class="loader">
+  <svg viewBox="0 0 80 80">
+    <rect x="8" y="8" width="64" height="64"></rect>
+    <text
+      x="50%"
+      y="60%"
+      text-anchor="middle"
+      fill="black"
+      font-size="24"
+      font-weight="bold"
+    >
+      E
+    </text>
+  </svg>
+</div>
+
+<div class="loader">
+  <svg viewBox="0 0 80 80">
+    <rect x="8" y="8" width="64" height="64"></rect>
+    <text
+      x="50%"
+      y="60%"
+      text-anchor="middle"
+      fill="black"
+      font-size="24"
+      font-weight="bold"
+    >
+      N
+    </text>
+  </svg>
+</div>
+
+<div class="loader">
+  <svg viewBox="0 0 80 80">
+    <rect x="8" y="8" width="64" height="64"></rect>
+    <text
+      x="50%"
+      y="60%"
+      text-anchor="middle"
+      fill="black"
+      font-size="24"
+      font-weight="bold"
+    >
+      U
+    </text>
+  </svg>
+</div>
+</center>
+
+
+   <table border="1" style="width: 40px; height: 40px;">
+       <tr>
+           <td>
+               <img src="https://i.pinimg.com/736x/ef/dc/bf/efdcbf5865517a6a3b7c4df62973c0bb.jpg" class="Image">
+           </td>
+           <td>
+            <h1>COLD COFFEE</h1>
+           </td>
+           <td>
+            <img src="https://i.pinimg.com/736x/ad/7a/fb/ad7afbf43cdd782e42065a21832d25d2.jpg" class="Image"> 
+           </td>
+       </tr>
+       <tr>
+              <td>
+                <h1>BEET BLAST</h1>
+              </td>
+              <td>
+                <img src="https://i.pinimg.com/736x/5a/23/2c/5a232cc7166280b8485c0781e562b34e.jpg" class="Image" >
+              </td>
+              <td>
+                <h1>STRAWBERRY</h1>
+              </td>
+       </tr>
+       <tr>
+                <td>
+                    <img src="https://i.pinimg.com/736x/ce/5c/10/ce5c10850de744b905e195374d5cc25d.jpg" class="Image">
+                </td>
+                <td>
+                    <h1>BERRY BANG</h1>
+                </td>
+                <td>
+                    <img src="https://i.pinimg.com/1200x/f0/a3/18/f0a318eaad59aa35a9a5965fb03cc456.jpg" class="Image">
+                </td>
+       </tr>
+   </table>
+    <!-- From Uiverse.io by jamik-dev --> 
+<ul class="example-2">
+  <li class="icon-content">
+    <a
+      href="https://www.spotify.com/"
+      aria-label="Spotify"
+      data-social="spotify"
+    >
+      <div class="filled"></div>
+      <svg version="1.1" viewBox="0 0 100 100">
+        <path
+          d="M50,4C24.7,4,4,24.7,4,50s20.6,46,46,46s46-20.6,46-46S75.4,4,50,4z M71.6,71.5c0,0,0,0.1-0.1,0.1c-0.8,1.2-2,1.8-3.2,1.8  c-0.7,0-1.4-0.2-2-0.6c-10.2-6.3-23.3-7.7-38.8-4.1c-2.1,0.6-4-0.9-4.5-2.7c-0.6-2.3,0.9-4.1,2.7-4.6c17.7-4,32.6-2.3,44.4,5  c0.9,0.4,1.5,1,1.8,1.9C72.2,69.3,72.1,70.5,71.6,71.5z M76.9,59.3L76.9,59.3c-0.8,1.1-1.9,1.9-3.2,2.1c-0.2,0-0.5,0.1-0.7,0.1  c-0.8,0-1.6-0.3-2.3-0.7c-12-7.3-30.1-9.4-43.9-5c-2.5,0.6-5-0.7-5.6-3c-0.6-2.5,0.7-4.9,3-5.5c16.5-5,37.2-2.5,51.4,6.2  c0.8,0.4,1.5,1.3,1.8,2.5C77.9,57,77.6,58.3,76.9,59.3z M83.2,45.6c-1,1.4-2.7,2.1-4.4,2.1c-0.9,0-1.9-0.2-2.7-0.7c0,0,0,0,0,0  c-13.9-8.3-37.8-9.3-51.4-5.1c-2.7,0.8-5.5-0.7-6.4-3.3c-0.8-2.7,0.7-5.6,3.3-6.4c16.2-4.8,43-3.8,59.8,6.2  C83.8,39.6,84.7,42.9,83.2,45.6C83.3,45.5,83.3,45.5,83.2,45.6z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </a>
+    <div class="tooltip">Spotify</div>
+  </li>
+  <li class="icon-content">
+    <a
+      href="https://www.pinterest.com/"
+      aria-label="Pinterest"
+      data-social="pinterest"
+    >
+
+    
+      <div class="filled"></div>
+      <svg version="1.1" viewBox="0 0 100 100" xml:space="preserve">
+        <path
+          d="M83,17.8C74.5,8.9,63.4,4.3,50,4.1C37.7,4.2,26.8,8.6,17.9,17.3C8.9,26,4.3,37,4.1,50c0,0,0,0,0,0c0,9.1,2.5,17.4,7.4,24.9  c4.9,7.4,11.6,13.2,20.1,17.1c0.3,0.1,0.7,0.1,1-0.1c0.3-0.2,0.5-0.5,0.5-0.8l0-4.9c0.1-2.1,0.7-5.3,1.7-9.5c1-4,1.7-6.7,1.9-7.6  c0.7-3,1.7-7.2,3-12.6c0.1-0.2,0-0.5-0.1-0.7c-0.4-0.8-1-2.6-1.5-6.6c0.1-2.7,0.8-5.2,2.1-7.3c1.2-2,3.1-3.1,5.7-3.5  c2,0.1,4.7,0.8,5.1,5.9c-0.1,1.8-0.8,4.5-1.9,8.1c-1.2,3.8-1.9,6.3-2.1,7.6c-0.7,2.5-0.2,4.8,1.5,6.8c1.6,1.9,3.8,2.9,6.5,3.1  c4.3-0.1,8.1-2.6,11.2-7.5c1.7-3,2.9-6.3,3.5-9.7c0.7-3.4,0.7-7.1,0-10.8c-0.7-3.8-2.2-7.1-4.5-9.8c0,0-0.1-0.1-0.1-0.1  c-4.3-3.7-9.5-5.3-15.6-5c-6,0.4-11.3,2.6-15.9,6.6c-2.9,3.2-4.8,7.1-5.7,11.6c-0.9,4.6,0,9.1,2.6,13.3c0.3,0.5,0.5,0.8,0.6,1  c0,0.3,0,1-0.5,2.8c-0.5,1.8-0.9,2.2-0.9,2.2c0,0-0.1,0-0.1,0.1c0,0-0.2,0-0.4-0.1c-2.2-1-3.9-2.4-5.2-4.2c-1.3-1.9-2.1-4-2.5-6.3  c-0.3-2.5-0.4-5-0.3-7.5c0.2-2.5,0.7-5.1,1.4-7.7c3-6.9,8.5-11.9,16.3-14.8c7.8-2.9,16-3.2,24.3-0.8c6.5,2.8,11,7.4,13.6,13.7  c2.5,6.4,2.8,13.4,0.8,20.8c-2.2,7.1-6.4,12.4-12.1,15.7c-5.6,2.8-10.8,3-15.7,0.7c-1.8-1.1-3.1-2.3-3.9-3.5c-0.2-0.3-0.6-0.5-1-0.5  c-0.4,0.1-0.7,0.3-0.8,0.7c-0.7,2.7-1.3,4.7-1.6,6.2c-1.4,5.4-2.6,9.2-3.4,11c-0.8,1.6-1.6,3.1-2.4,4.3c-0.2,0.3-0.2,0.6-0.1,0.9  s0.3,0.5,0.6,0.6c4.3,1.3,8.7,2,13,2c12.4-0.1,23.2-4.6,32.1-13.4C91.1,73.9,95.8,62.9,96,50C95.9,37.5,91.5,26.7,83,17.8z"
+          fill="currentColor"
+        ></path>
+      </svg>
+    </a>
+    <div class="tooltip">Pinterest</div>
+  </li>
+ <li class="icon-content">
+  <a
+    href="https://www.youtube.com/"
+    aria-label="YouTube"
+    data-social="youtube"
+    target="_blank"
+  >
+    <div class="filled"></div>
+    <svg viewBox="0 0 576 512">
+      <path
+        fill="currentColor"
+        d="M549.7 124.1c-6.3-23.6-24.8-42.1-48.4-48.4C456.9 64 288 64 288 64s-168.9 0-213.3 11.7c-23.6 6.3-42.1 24.8-48.4 48.4C14.6 168.5 14.6 256 14.6 256s0 87.5 11.7 131.9c6.3 23.6 24.8 42.1 48.4 48.4C119.1 448 288 448 288 448s168.9 0 213.3-11.7c23.6-6.3 42.1-24.8 48.4-48.4C561.4 343.5 561.4 256 561.4 256s0-87.5-11.7-131.9zM232 336V176l142 80-142 80z"
+      />
+    </svg>
+  </a>
+  <div class="tooltip">YouTube</div>
+</li>
+
+ <li class="icon-content">
+  <a
+    href="https://www.instagram.com/"
+    aria-label="Instagram"
+    data-social="instagram"
+  >
+    <div class="filled"></div>
+    <svg viewBox="0 0 24 24">
+      <path
+        fill="currentColor"
+        d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5zm4.25 3.25a5.25 5.25 0 1 1 0 10.5a5.25 5.25 0 0 1 0-10.5zm0 1.5a3.75 3.75 0 1 0 0 7.5a3.75 3.75 0 0 0 0-7.5zm5.38-.88a1.12 1.12 0 1 1 0 2.24a1.12 1.12 0 0 1 0-2.24z"
+      />
+    </svg>
+  </a>
+  <div class="tooltip">Instagram</div>
+</li>
+
+</ul>
+
+</body>
+</html>
